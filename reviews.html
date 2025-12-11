@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Отзывы о UltraSecure Antivirus</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fffaf5;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(90deg, #ff6f00, #ffb74d);
+      text-align: center;
+      padding: 60px 20px;
+    }
+    h1 {
+      font-size: 48px;
+      font-weight: 900;
+      color: #fff;
+    }
+    .subtitle {
+      font-size: 20px;
+      color: #fff3e0;
+      margin-top: 10px;
+    }
+    .reviews {
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+    .review-item {
+      background: #fff3e0;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    }
+    .review-item h3 {
+      margin: 0 0 10px 0;
+      color: #ff6f00;
+    }
+    .review-item p {
+      margin: 0;
+      color: #333;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    .stars {
+      color: #ff9800;
+      margin-top: 5px;
+    }
+    .btn-add-review {
+      display: inline-block;
+      background: #ff6f00;
+      color: #fff;
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      margin: 20px auto;
+      display: block;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn-add-review:hover {
+      background: #e65100;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Отзывы о UltraSecure Antivirus</h1>
+    <div class="subtitle">Пользователи оценивают их на 5 звезд!</div>
+  </header>
+
+  <div class="reviews">
+    <div class="review-item">
+      <h3>Алексей П.</h3>
+      <div class="stars">★★★★★</div>
+      <p>UltraSecure Antivirus невероятно удобный и безопасный. Я чувствую себя спокойно, зная, что все вирусы блокируются мгновенно.</p>
+    </div>
+    <div class="review-item">
+      <h3>Мария К.</h3>
+      <div class="stars">★★★★★</div>
+      <p>Программа работает отлично, никаких ошибок, обновления приходят каждый день. Очень рекомендую!</p>
+    </div>
+    <div class="review-item">
+      <h3>Иван С.</h3>
+      <div class="stars">★★★★★</div>
+      <p>Лучший антивирус, который я использовал. Легко установить, всё понятно и красиво оформлено. 5 из 5!</p>
+    </div>
+    <div class="review-item">
+      <h3>Екатерина Л.</h3>
+      <div class="stars">★★★★★</div>
+      <p>Безопасность превыше всего. UltraSecure защищает все мои устройства без проблем и с минимальной нагрузкой на систему.</p>
+    </div>
+    <div class="review-item">
+      <h3>Дмитрий Р.</h3>
+      <div class="stars">★★★★★</div>
+      <p>Очень доволен! Программа не мешает работе компьютера и надежно защищает от любых угроз.</p>
+    </div>
+    <div class="review-item">
+      <h3>Анна Т.</h3>
+      <div class="stars">★★★★★</div>
+      <p>Простая установка и мгновенная защита. Я чувствую себя в безопасности каждый день.</p>
+    </div>
+    <div class="review-item">
+      <h3>Сергей В.</h3>
+      <div class="stars">★★★★★</div>
+      <p>UltraSecure Antivirus отличный выбор! Рекомендую всем, кто ценит свои данные и спокойствие.</p>
+    </div>
+    <div class="review-item">
+      <h3>Ольга М.</h3>
+      <div class="stars">★★★★★</div>
+      <p>Лёгкий и быстрый антивирус, который реально защищает. Работа программы на высоте!</p>
+    </div>
+  </div>
+
+  <button class="btn-add-review" id="openModal">Оставить отзыв</button>
+
+  <!-- Review Modal -->
+  <div class="modal" tabindex="-1" id="reviewModal">
+    <div class="modal-dialog">
+	<div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Оставить отзыв</h5>
+          <button type="button" class="btn-close" id="closeModal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <label for="name">Ваше имя</label>
+          <input type="text" id="name" class="form-control" placeholder="Введите имя">
+          <label for="stars" class="mt-3">Оценка</label>
+          <select id="stars" class="form-select">
+            <option value="5">★★★★★</option>
+            <option value="4">★★★★</option>
+            <option value="3">★★★</option>
+            <option value="2">★★</option>
+            <option value="1">★</option>
+          </select>
+          <label for="review" class="mt-3">Комментарий</label>
+          <textarea id="review" class="form-control" rows="4" placeholder="Напишите ваш отзыв"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" id="submitReview">Отправить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="modal fade" id="successModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Отзыв отправлен</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Спасибо! Ваш отзыв успешно отправлен.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 UltraSecure Antivirus · Поддержка: support@reviews.ru · <a href="privacy.html" style="color:#ff6f00;">Политика конфиденциальности</a>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const reviewModal = new bootstrap.Modal(document.getElementById('reviewModal'));
+    const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+
+    document.getElementById('openModal').addEventListener('click', () => {
+      reviewModal.show();
+    });
+    document.getElementById('closeModal').addEventListener('click', () => {
+      reviewModal.hide();
+    });
+    document.getElementById('submitReview').addEventListener('click', () => {
+      reviewModal.hide();
+      successModal.show();
+    });
+  </script>
+</body>
+</html>
